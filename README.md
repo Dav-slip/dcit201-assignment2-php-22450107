@@ -89,10 +89,10 @@ Parent of ElectronicItem: Product
 
 `$name` is `protected`, so `Product` and all its subclasses can use it. This includes `SmartPhone`, which inherits from `Product` through `ElectronicItem`. `$sku` is `private`, so only code written inside `Product` can use it. `SmartPhone` can still read it by calling the public method `getSku()`.
 
-I added a `getSku()` method to `FoodItem` and got this error:
+I added a `getSku()` method to `FoodItem` and ran a reduced copy of the two classes online and got this error:
 
 ```
-Fatal error: Cannot override final method Product::getSku() in q2-inheritance/FoodItem.php on line 22
+Fatal error: Cannot override final method Product::getSku() in /home/user/scripts/code.php on line 19
 ```
 
 `getSku()` is declared `final` in `Product`, which means no subclass may replace it. PHP stops with a fatal error before the program runs. This guarantees that every product returns its SKU in the same way.
